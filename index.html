@@ -1,0 +1,307 @@
+<html lang="el"><head><style class="vjs-styles-defaults">
+      .video-js {
+        width: 300px;
+        height: 150px;
+      }
+
+      .vjs-fluid:not(.vjs-audio-only-mode) {
+        padding-top: 56.25%
+      }
+    </style><style class="vjs-styles-dimensions">
+      .my-player-dimensions {
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .my-player-dimensions.vjs-fluid:not(.vjs-audio-only-mode) {
+        padding-top: 56.25%;
+      }
+    </style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝕸𝖚𝖘𝖎𝖈💕𝕮𝖍𝖔𝖎𝖈𝖊</title>
+    <meta name="description" content="https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8">
+    <meta name="keywords" content="https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8">
+    
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="Video Player">
+    <meta property="og:description" content="https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8">
+        <meta property="og:video" content="https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8">
+    <meta property="og:video:type" content="application/x-mpegURL">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --dark: #222639;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #000;
+        }
+        
+        #player-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        .aspect-ratio-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        #my-player, 
+        video, 
+        .video-js,
+        .plyr {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        .player-logo {
+            position: absolute;
+            z-index: 99999;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            max-width: 100px;
+        }
+        
+        .player-logo:hover {
+            opacity: 1;
+        }
+        
+                .player-logo {
+            top: 10px;
+            right: 10px;
+        }
+                
+                
+        .video-js .vjs-control-bar {
+            background-color: var(--vjs-primary-bg-color, rgba(43, 51, 63, 0.7));
+        }
+        
+        .video-js .vjs-big-play-button {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            top: 50%;
+            left: 50%;
+            margin-top: -40px;
+            margin-left: -40px;
+        }
+        
+        .plyr__control--overlaid {
+            background: var(--primary) !important;
+        }
+        
+        .plyr--full-ui input[type=range] {
+            color: var(--primary) !important;
+        }
+        
+        .plyr__control.plyr__tab-focus,
+        .plyr__control:hover,
+        .plyr__control[aria-expanded=true] {
+            background: var(--primary-dark) !important;
+        }
+        
+                .vjs-download-button,
+        .plyr__controls__item.plyr__control[data-plyr="download"],
+        .clp-download {
+            display: none !important;
+        }
+                
+        .cc-controls[data-cc-controls] {
+            display: block !important;
+        }
+
+        .unmute-button {
+            position: absolute;
+            z-index: 20;
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .unmute-button:hover {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+                .unmute-button {
+            top: 20px;
+            left: 20px;
+        }
+                
+        #ad-container {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+            pointer-events: none;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        #ad-container > * {
+            pointer-events: auto;
+        }
+        
+        /* Custom styles for Clappr auto-hide */
+        .media-control-hide {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+    </style>
+
+        <script src="https://cdn.jsdelivr.net/npm/hls.js@1.4.12/dist/hls.min.js" type="text/javascript"></script>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet">
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js" type="text/javascript"></script>
+        
+    </head>
+<body>
+    <div id="player-container" style="display: block;">
+        <div class="aspect-ratio-container">
+                        
+                        
+                        <div src="blob:https://anym3u8player.com/e8a88cec-06a8-499c-afb6-fb8f2e851d2a" playsinline="true" loop="true" autoplay="true" class="video-js vjs-default-skin vjs-big-play-centered vjs-controls-disabled vjs-workinghover vjs-v8 my-player-dimensions vjs-playing vjs-has-started vjs-user-inactive" id="my-player" tabindex="-1" role="region" lang="en" translate="no" aria-label="Video Player"><video id="my-player_html5_api" class="vjs-tech" autoplay="" loop="" playsinline="playsinline" src="blob:https://anym3u8player.com/e8a88cec-06a8-499c-afb6-fb8f2e851d2a" tabindex="-1" role="application">
+            </video><div class="vjs-poster vjs-hidden" aria-disabled="false"></div><div class="vjs-title-bar vjs-hidden"><div class="vjs-title-bar-title" id="vjs-title-bar-title-85"></div><div class="vjs-title-bar-description" id="vjs-title-bar-description-86"></div></div><div class="vjs-text-track-display" translate="yes" aria-live="off" aria-atomic="true" style="inset-block: 103px;"><div style="position: absolute; inset: 0px; margin: 1.5%;"></div></div><div class="vjs-loading-spinner" dir="ltr"><span class="vjs-control-text">Video Player is loading.</span></div><button class="vjs-big-play-button" type="button" title="Play Video" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Play Video</span></button><div class="vjs-control-bar" dir="ltr"><button class="vjs-play-control vjs-control vjs-button vjs-playing" type="button" title="Pause" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Pause</span></button><button class="vjs-skip-backward-undefined vjs-control vjs-button vjs-hidden" type="button" title="Skip Backward" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Skip Backward</span></button><button class="vjs-skip-forward-undefined vjs-control vjs-button vjs-hidden" type="button" title="Skip Forward" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Skip Forward</span></button><div class="vjs-volume-panel vjs-control vjs-volume-panel-horizontal"><button class="vjs-mute-control vjs-control vjs-button vjs-vol-3" type="button" title="Mute" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Mute</span></button><div class="vjs-volume-control vjs-control vjs-volume-horizontal"><div tabindex="0" class="vjs-volume-bar vjs-slider-bar vjs-slider vjs-slider-horizontal" role="slider" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Volume Level" aria-live="polite" aria-valuetext="100%"><div class="vjs-mouse-display"><div class="vjs-volume-tooltip" aria-hidden="true"></div></div><div class="vjs-volume-level"><span class="vjs-control-text"></span></div></div></div></div><div class="vjs-current-time vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Current Time&nbsp;</span><span class="vjs-current-time-display" role="presentation">0:58</span></div><div class="vjs-time-control vjs-time-divider" aria-hidden="true"><div><span>/</span></div></div><div class="vjs-duration vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Duration&nbsp;</span><span class="vjs-duration-display" role="presentation">1:29</span></div><div class="vjs-progress-control vjs-control"><div tabindex="0" class="vjs-progress-holder vjs-slider vjs-slider-horizontal" role="slider" aria-valuenow="65.09" aria-valuemin="0" aria-valuemax="100" aria-label="Progress Bar" aria-valuetext="0:58 of 1:29"><div class="vjs-load-progress" style="width: 74.97%;"><span class="vjs-control-text"><span>Loaded</span>: <span class="vjs-control-text-loaded-percentage">74.97%</span></span><div data-start="0" data-end="9.961359" style="left: 0%; width: 16.61%;"></div><div data-start="40" data-end="59.978139" style="left: 66.69%; width: 33.31%;"></div></div><div class="vjs-mouse-display"><div class="vjs-time-tooltip" aria-hidden="true"></div></div><div class="vjs-play-progress vjs-slider-bar" aria-hidden="true" style="width: 65.09%;"><div class="vjs-time-tooltip" aria-hidden="true" style="right: 0px;">0:58</div></div></div></div><div class="vjs-live-control vjs-control vjs-hidden"><div class="vjs-live-display" aria-live="off"><span class="vjs-control-text">Stream Type&nbsp;</span>LIVE</div></div><button class="vjs-seek-to-live-control vjs-control" type="button" title="Seek to live, currently behind live" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Seek to live, currently behind live</span><span class="vjs-seek-to-live-text" aria-hidden="true">LIVE</span></button><div class="vjs-remaining-time vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Remaining Time&nbsp;</span><span aria-hidden="true">-</span><span class="vjs-remaining-time-display" role="presentation">0:31</span></div><div class="vjs-custom-control-spacer vjs-spacer ">&nbsp;</div><div class="vjs-chapters-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-chapters-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Chapters" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Chapters</span></button><div class="vjs-menu"><ul class="vjs-menu-content"><li class="vjs-menu-title" tabindex="-1">Chapters</li></ul></div></div><div class="vjs-descriptions-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-descriptions-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Descriptions" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Descriptions</span></button><div class="vjs-menu"><ul class="vjs-menu-content"><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">descriptions off</span><span class="vjs-control-text" aria-live="polite">, selected</span></li></ul></div></div><div class="vjs-subs-caps-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-subs-caps-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Captions" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Captions</span></button><div class="vjs-menu"><ul class="vjs-menu-content"><li class="vjs-menu-item vjs-texttrack-settings" tabindex="-1" role="menuitem" aria-disabled="false"><span class="vjs-menu-item-text">captions settings</span><span class="vjs-control-text" aria-live="polite">, opens captions settings dialog</span></li><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">captions off</span><span class="vjs-control-text" aria-live="polite">, selected</span></li></ul></div></div><div class="vjs-audio-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-audio-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Audio Track" aria-haspopup="true" aria-expanded="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Audio Track</span></button><div class="vjs-menu"><ul class="vjs-menu-content"></ul></div></div></div><div class="vjs-error-display vjs-modal-dialog vjs-hidden " tabindex="-1" aria-describedby="my-player_component_505_description" aria-hidden="true" aria-label="Modal Window" role="dialog"><p class="vjs-modal-dialog-description vjs-control-text" id="my-player_component_505_description">This is a modal window.</p><div class="vjs-modal-dialog-content" role="document"></div></div><div class="vjs-modal-dialog vjs-hidden  vjs-text-track-settings" tabindex="-1" aria-describedby="my-player_component_511_description" aria-hidden="true" aria-label="Caption Settings Dialog" role="dialog"><p class="vjs-modal-dialog-description vjs-control-text" id="my-player_component_511_description">Beginning of dialog window. Escape will cancel and close the window.</p><div class="vjs-modal-dialog-content" role="document"><div class="vjs-track-settings-colors"><fieldset class="vjs-fg vjs-track-setting"><legend id="captions-text-legend-my-player_component_511">Text</legend><span class="vjs-text-color"><label id="captions-foreground-color-my-player_component_511" for="vjs_select_537" class="vjs-label">Color</label><select aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511" id="vjs_select_537"><option id="captions-foreground-color-my-player_component_511-White" value="#FFF" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-White">White</option><option id="captions-foreground-color-my-player_component_511-Black" value="#000" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Black">Black</option><option id="captions-foreground-color-my-player_component_511-Red" value="#F00" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Red">Red</option><option id="captions-foreground-color-my-player_component_511-Green" value="#0F0" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Green">Green</option><option id="captions-foreground-color-my-player_component_511-Blue" value="#00F" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Blue">Blue</option><option id="captions-foreground-color-my-player_component_511-Yellow" value="#FF0" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Yellow">Yellow</option><option id="captions-foreground-color-my-player_component_511-Magenta" value="#F0F" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Magenta">Magenta</option><option id="captions-foreground-color-my-player_component_511-Cyan" value="#0FF" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-color-my-player_component_511 captions-foreground-color-my-player_component_511-Cyan">Cyan</option></select></span><span class="vjs-text-opacity vjs-opacity"><label id="captions-foreground-opacity-my-player_component_511" for="vjs_select_538" class="vjs-label">Opacity</label><select aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-opacity-my-player_component_511" id="vjs_select_538"><option id="captions-foreground-opacity-my-player_component_511-Opaque" value="1" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-opacity-my-player_component_511 captions-foreground-opacity-my-player_component_511-Opaque">Opaque</option><option id="captions-foreground-opacity-my-player_component_511-SemiTransparent" value="0.5" aria-labelledby="captions-text-legend-my-player_component_511 captions-foreground-opacity-my-player_component_511 captions-foreground-opacity-my-player_component_511-SemiTransparent">Semi-Transparent</option></select></span></fieldset><fieldset class="vjs-bg vjs-track-setting"><legend id="captions-background-my-player_component_511">Text Background</legend><span class="vjs-bg-color"><label id="captions-background-color-my-player_component_511" for="vjs_select_539" class="vjs-label">Color</label><select aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511" id="vjs_select_539"><option id="captions-background-color-my-player_component_511-Black" value="#000" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Black">Black</option><option id="captions-background-color-my-player_component_511-White" value="#FFF" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-White">White</option><option id="captions-background-color-my-player_component_511-Red" value="#F00" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Red">Red</option><option id="captions-background-color-my-player_component_511-Green" value="#0F0" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Green">Green</option><option id="captions-background-color-my-player_component_511-Blue" value="#00F" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Blue">Blue</option><option id="captions-background-color-my-player_component_511-Yellow" value="#FF0" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Yellow">Yellow</option><option id="captions-background-color-my-player_component_511-Magenta" value="#F0F" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Magenta">Magenta</option><option id="captions-background-color-my-player_component_511-Cyan" value="#0FF" aria-labelledby="captions-background-my-player_component_511 captions-background-color-my-player_component_511 captions-background-color-my-player_component_511-Cyan">Cyan</option></select></span><span class="vjs-bg-opacity vjs-opacity"><label id="captions-background-opacity-my-player_component_511" for="vjs_select_540" class="vjs-label">Opacity</label><select aria-labelledby="captions-background-my-player_component_511 captions-background-opacity-my-player_component_511" id="vjs_select_540"><option id="captions-background-opacity-my-player_component_511-Opaque" value="1" aria-labelledby="captions-background-my-player_component_511 captions-background-opacity-my-player_component_511 captions-background-opacity-my-player_component_511-Opaque">Opaque</option><option id="captions-background-opacity-my-player_component_511-SemiTransparent" value="0.5" aria-labelledby="captions-background-my-player_component_511 captions-background-opacity-my-player_component_511 captions-background-opacity-my-player_component_511-SemiTransparent">Semi-Transparent</option><option id="captions-background-opacity-my-player_component_511-Transparent" value="0" aria-labelledby="captions-background-my-player_component_511 captions-background-opacity-my-player_component_511 captions-background-opacity-my-player_component_511-Transparent">Transparent</option></select></span></fieldset><fieldset class="vjs-window vjs-track-setting"><legend id="captions-window-my-player_component_511">Caption Area Background</legend><span class="vjs-window-color"><label id="captions-window-color-my-player_component_511" for="vjs_select_541" class="vjs-label">Color</label><select aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511" id="vjs_select_541"><option id="captions-window-color-my-player_component_511-Black" value="#000" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Black">Black</option><option id="captions-window-color-my-player_component_511-White" value="#FFF" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-White">White</option><option id="captions-window-color-my-player_component_511-Red" value="#F00" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Red">Red</option><option id="captions-window-color-my-player_component_511-Green" value="#0F0" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Green">Green</option><option id="captions-window-color-my-player_component_511-Blue" value="#00F" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Blue">Blue</option><option id="captions-window-color-my-player_component_511-Yellow" value="#FF0" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Yellow">Yellow</option><option id="captions-window-color-my-player_component_511-Magenta" value="#F0F" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Magenta">Magenta</option><option id="captions-window-color-my-player_component_511-Cyan" value="#0FF" aria-labelledby="captions-window-my-player_component_511 captions-window-color-my-player_component_511 captions-window-color-my-player_component_511-Cyan">Cyan</option></select></span><span class="vjs-window-opacity vjs-opacity"><label id="captions-window-opacity-my-player_component_511" for="vjs_select_542" class="vjs-label">Opacity</label><select aria-labelledby="captions-window-my-player_component_511 captions-window-opacity-my-player_component_511" id="vjs_select_542"><option id="captions-window-opacity-my-player_component_511-Transparent" value="0" aria-labelledby="captions-window-my-player_component_511 captions-window-opacity-my-player_component_511 captions-window-opacity-my-player_component_511-Transparent">Transparent</option><option id="captions-window-opacity-my-player_component_511-SemiTransparent" value="0.5" aria-labelledby="captions-window-my-player_component_511 captions-window-opacity-my-player_component_511 captions-window-opacity-my-player_component_511-SemiTransparent">Semi-Transparent</option><option id="captions-window-opacity-my-player_component_511-Opaque" value="1" aria-labelledby="captions-window-my-player_component_511 captions-window-opacity-my-player_component_511 captions-window-opacity-my-player_component_511-Opaque">Opaque</option></select></span></fieldset></div><div class="vjs-track-settings-font"><fieldset class="vjs-font-percent vjs-track-setting"><legend id="captions-font-size-my-player_component_511">Font Size</legend><select aria-labelledby="captions-font-size-my-player_component_511" id="vjs_select_543"><option id="captions-font-size-my-player_component_511-50" value="0.50" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-50">50%</option><option id="captions-font-size-my-player_component_511-75" value="0.75" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-75">75%</option><option id="captions-font-size-my-player_component_511-100" value="1.00" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-100">100%</option><option id="captions-font-size-my-player_component_511-125" value="1.25" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-125">125%</option><option id="captions-font-size-my-player_component_511-150" value="1.50" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-150">150%</option><option id="captions-font-size-my-player_component_511-175" value="1.75" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-175">175%</option><option id="captions-font-size-my-player_component_511-200" value="2.00" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-200">200%</option><option id="captions-font-size-my-player_component_511-300" value="3.00" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-300">300%</option><option id="captions-font-size-my-player_component_511-400" value="4.00" aria-labelledby="captions-font-size-my-player_component_511 captions-font-size-my-player_component_511-400">400%</option></select></fieldset><fieldset class="vjs-edge-style vjs-track-setting"><legend id="my-player_component_511">Text Edge Style</legend><select aria-labelledby="my-player_component_511" id="vjs_select_544"><option id="my-player_component_511-None" value="none" aria-labelledby="my-player_component_511 my-player_component_511-None">None</option><option id="my-player_component_511-Raised" value="raised" aria-labelledby="my-player_component_511 my-player_component_511-Raised">Raised</option><option id="my-player_component_511-Depressed" value="depressed" aria-labelledby="my-player_component_511 my-player_component_511-Depressed">Depressed</option><option id="my-player_component_511-Uniform" value="uniform" aria-labelledby="my-player_component_511 my-player_component_511-Uniform">Uniform</option><option id="my-player_component_511-Dropshadow" value="dropshadow" aria-labelledby="my-player_component_511 my-player_component_511-Dropshadow">Drop shadow</option></select></fieldset><fieldset class="vjs-font-family vjs-track-setting"><legend id="captions-font-family-my-player_component_511">Font Family</legend><select aria-labelledby="captions-font-family-my-player_component_511" id="vjs_select_545"><option id="captions-font-family-my-player_component_511-ProportionalSansSerif" value="proportionalSansSerif" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-ProportionalSansSerif">Proportional Sans-Serif</option><option id="captions-font-family-my-player_component_511-MonospaceSansSerif" value="monospaceSansSerif" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-MonospaceSansSerif">Monospace Sans-Serif</option><option id="captions-font-family-my-player_component_511-ProportionalSerif" value="proportionalSerif" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-ProportionalSerif">Proportional Serif</option><option id="captions-font-family-my-player_component_511-MonospaceSerif" value="monospaceSerif" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-MonospaceSerif">Monospace Serif</option><option id="captions-font-family-my-player_component_511-Casual" value="casual" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-Casual">Casual</option><option id="captions-font-family-my-player_component_511-Script" value="script" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-Script">Script</option><option id="captions-font-family-my-player_component_511-SmallCaps" value="small-caps" aria-labelledby="captions-font-family-my-player_component_511 captions-font-family-my-player_component_511-SmallCaps">Small Caps</option></select></fieldset></div><div class="vjs-track-settings-controls"><button type="button" class="vjs-default-button" title="restore all settings to the default values">Reset<span class="vjs-control-text"> restore all settings to the default values</span></button><button type="button" class="vjs-done-button">Done</button></div></div><button class="vjs-close-button vjs-control vjs-button" type="button" title="Close Modal Dialog" aria-disabled="false"><span class="vjs-icon-placeholder" aria-hidden="true"></span><span class="vjs-control-text" aria-live="polite">Close Modal Dialog</span></button><p class="vjs-control-text">End of dialog window.</p></div></div>
+                    </div>
+    </div>
+
+    
+    <script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+                var video = document.getElementById('my-player');
+        
+        if (Hls.isSupported()) {
+            var hls = new Hls({
+                maxBufferLength: 5,
+                lowLatencyMode: true,
+                backBufferLength: 90
+            });
+            hls.loadSource('https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8');
+            hls.attachMedia(video);
+            
+            var player = videojs('my-player', {
+                html5: {
+                    nativeAudioTracks: false,
+                    nativeVideoTracks: false,
+                    nativeTextTracks: false
+                },
+                controlBar: {
+                    pictureInPictureToggle: false,
+                    fullscreenToggle: false,
+                    playbackRateMenuButton: false                },
+                playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+            });
+            
+                        
+                        
+                    } else {
+            var player = videojs('my-player', {
+                sources: [{
+                    src: 'https://gra1.crystalweb.net:1936/barazatv/barazatv/playlist.m3u8',
+                    type: 'application/x-mpegURL'
+                }]
+            });
+        }
+        
+        document.getElementById('player-container').style.display = 'block';
+        
+                        
+            });
+    </script>
+    
+
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-28WCLL1J6B" type="text/javascript"></script>
+<script type="text/javascript">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-28WCLL1J6B');
+</script>
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;c74760c40c584b4780be35099c875a44&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+<script>
+        window.oncontextmenu = function () {
+            console.log("Right Click Disabled");
+            return false;
+        }
+    </script><script>
+
+    var message = "𝕸𝖚𝖘𝖎𝖈💕𝕮𝖍𝖔𝖎𝖈𝖊𝖘🌹𝕱𝖗𝖊𝖊 𝕮𝖔𝖕𝖞";
+
+    function clickIE4() {
+        if (event.button == 2) {
+            alert(message);
+            return false;
+        }
+    }
+
+    function clickNS4(e) {
+        if (document.layers || document.getElementById && !document.all) {
+            if (e.which == 2 || e.which == 3) {
+                alert(message);
+                return false;
+            }
+        }
+    }
+
+    if (document.layers) {
+        document.captureEvents(Event.MOUSEDOWN);
+        document.onmousedown = clickNS4;
+    } else if (document.all && !document.getElementById) {
+        document.onmousedown = clickIE4;
+    }
+
+    document.oncontextmenu = new Function("alert(message);return false")
+</script>
+<script>
+
+    function disableselect(e) {
+        return false
+    }
+    function reEnable() {
+        return true
+    }
+    document.onselectstart = new Function("return false")
+    if (window.sidebar) {
+        document.onmousedown = disableselect
+        document.onclick = reEnable
+    }
+</script>
+</body></html>
